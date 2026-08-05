@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="app-body" data-role="staff" data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">EduPortal</div>
+      <p class="brand-subtitle">Staff Panel</p>
+      <nav class="nav-links">
+        <a class="nav-link" data-page="dashboard" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" data-page="timetable" href="./timetable.html">Timetable</a>
+        <a class="nav-link" data-page="profile" href="./profile.html">Profile</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <div id="status-message" class="hidden"></div>
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Welcome, Staff</h1>
+          <p class="page-subtitle">Your daily overview and activity snapshot.</p>
+        </div>
+        <div class="user-meta">
+          <div id="current-user-email" class="name">Loading...</div>
+          <div id="current-user-role" class="role"></div>
+          <button type="button" class="logout-btn">Logout</button>
+        </div>
+      </header>
+      <section class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">Today's Classes</p>
+          <p class="stat-value">04</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Pending Tasks</p>
+          <p class="stat-value">07</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Attendance Filed</p>
+          <p class="stat-value">92%</p>
+        </article>
+      </section>
+      <section class="content-card">
+        <h3>Today's Classes & Period Durations</h3>
+        <p class="section-desc">Details of classes scheduled for you today.</p>
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Class</th>
+              <th>Subject</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>09:00 AM - 10:00 AM</td>
+              <td>II CSE</td>
+              <td>Data Structures (Lecture)</td>
+              <td>1.0 hr</td>
+            </tr>
+            <tr>
+              <td>10:15 AM - 11:15 AM</td>
+              <td>III CSE</td>
+              <td>Database Systems (Lecture)</td>
+              <td>1.0 hr</td>
+            </tr>
+            <tr>
+              <td>01:30 PM - 03:00 PM</td>
+              <td>I CSE</td>
+              <td>Programming Fundamentals (Lab)</td>
+              <td>1.5 hrs</td>
+            </tr>
+            <tr>
+              <td>03:30 PM - 04:30 PM</td>
+              <td>IV CSE</td>
+              <td>Artificial Intelligence (Lecture)</td>
+              <td>1.0 hr</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="3">Total Class Hours Today</td>
+              <td><strong>4.5 hrs</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section class="content-card">
+        <h3>Announcements</h3>
+        <ul class="simple-list">
+          <li>Department meeting at 03:30 PM in Seminar Hall.</li>
+          <li>Upload internal marks before Friday.</li>
+          <li>Mentor feedback form closes tonight.</li>
+        </ul>
+      </section>
+
+      <section class="content-card">
+        <h3>Request Leave</h3>
+        <p class="section-desc">Submit a new leave or duty request for HOD review.</p>
+        <form id="leave-request-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="leave-type">Leave Type</label>
+              <select id="leave-type" required>
+                <option value="Casual Leave">Casual Leave</option>
+                <option value="Duty Leave">Duty Leave</option>
+                <option value="Sick Leave">Sick Leave</option>
+                <option value="Earned Leave">Earned Leave</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="leave-duration">Duration (e.g. 2 days)</label>
+              <input type="text" id="leave-duration" placeholder="e.g. 2 days" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="leave-reason">Reason</label>
+              <input type="text" id="leave-reason" placeholder="Brief explanation..." required />
+            </div>
+          </div>
+          <button type="submit" id="submit-leave-btn" style="width: auto; margin-top: 16px; padding: 10px 20px;">Submit Request</button>
+        </form>
+      </section>
+
+      <section class="content-card">
+        <h3>My Leave History</h3>
+        <p class="section-desc">Status of your submitted leave applications.</p>
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Duration</th>
+              <th>Reason</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="leaves-history-tbody">
+            <tr>
+              <td colspan="5">Loading leaves...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../app-shell.js"></script>
+  <script type="module" src="staff-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOD Approvals</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="app-body" data-role="hod" data-page="approvals">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">EduPortal</div>
+      <p class="brand-subtitle">HOD Panel</p>
+      <nav class="nav-links">
+        <a class="nav-link" data-page="dashboard" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" data-page="approvals" href="./approvals.html">Approvals</a>
+        <a class="nav-link" data-page="department" href="./department.html">Department</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <div id="status-message" class="hidden"></div>
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Approvals Queue</h1>
+          <p class="page-subtitle">Review leave, workload, and event requests.</p>
+        </div>
+        <div class="user-meta">
+          <div id="current-user-email" class="name">Loading...</div>
+          <div id="current-user-role" class="role"></div>
+          <button type="button" class="logout-btn">Logout</button>
+        </div>
+      </header>
+      <section class="content-card">
+        <h3>Pending Requests</h3>
+        <p class="section-desc">Active applications awaiting HOD decision.</p>
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Staff Name</th>
+              <th>Type</th>
+              <th>Duration</th>
+              <th>Reason</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="approvals-tbody">
+            <tr>
+              <td colspan="6" style="text-align: center; color: #8b93a7;">Loading requests...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../app-shell.js"></script>
+  <script type="module" src="hod-approvals.js"></script>
+</body>
+</html>

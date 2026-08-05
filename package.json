@@ -1,0 +1,10 @@
+{
+  "name": "college-staff-management",
+  "version": "1.0.0",
+  "description": "College Staff Management App with Mock Firebase",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

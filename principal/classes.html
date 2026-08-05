@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classes Analytics</title>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-body" data-role="principal" data-page="classes">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">EduPortal</div>
+      <p class="brand-subtitle">Principal Panel</p>
+      <nav class="nav-links">
+        <a class="nav-link" data-page="dashboard" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" data-page="classes" href="./classes.html">Classes</a>
+        <a class="nav-link" data-page="reports" href="./reports.html">Reports</a>
+        <a class="nav-link" data-page="settings" href="./settings.html">Settings</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <div id="status-message" class="hidden"></div>
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Classes Performance</h1>
+          <p class="page-subtitle">Inspect overall class performance grades and identify academic toppers.</p>
+        </div>
+        <div class="user-meta">
+          <div id="current-user-email" class="name">Loading...</div>
+          <div id="current-user-role" class="role"></div>
+          <button type="button" class="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <div class="classes-layout">
+        <!-- Left panel: List of Classes -->
+        <section class="classes-list-panel">
+          <div class="content-card">
+            <h3>Select Class</h3>
+            <p class="section-desc font-12">Select a class section to view detailed grading analytics.</p>
+            <div class="classes-buttons-grid" id="classes-list-container">
+              <!-- Injected by JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Right panel: Selected Class Details -->
+        <section class="class-details-panel">
+          <div id="no-class-selected" class="content-card text-center py-40">
+            <p class="section-desc">Select a class from the list on the left to view grades and topper information.</p>
+          </div>
+
+          <div id="class-analytics-content" class="hidden">
+            <!-- Stats overview cards -->
+            <div class="stats-grid m-0">
+              <article class="stat-card">
+                <p class="stat-label">Average GPA</p>
+                <p id="detail-average-gpa" class="stat-value">--</p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">Pass Percentage</p>
+                <p id="detail-pass-percentage" class="stat-value">--</p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">Total Students</p>
+                <p id="detail-total-students" class="stat-value">--</p>
+              </article>
+            </div>
+
+            <!-- Topper and grade distribution grid -->
+            <div class="class-summary-grid">
+              <article class="content-card topper-card">
+                <h3>👑 Class Topper</h3>
+                <div class="topper-info">
+                  <div class="topper-avatar" id="detail-topper-avatar">--</div>
+                  <div class="topper-details">
+                    <h4 id="detail-topper-name">--</h4>
+                    <p id="detail-topper-roll">Roll No: --</p>
+                    <p id="detail-topper-gpa" class="topper-gpa-badge">GPA: --</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="content-card distribution-card">
+                <h3>Grade Distribution</h3>
+                <div class="chart-container-sm">
+                  <canvas id="gradeDistributionChart"></canvas>
+                </div>
+              </article>
+            </div>
+
+            <!-- Subject Grades Table -->
+            <article class="content-card">
+              <h3>Subject-wise Performance</h3>
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Faculty In-Charge</th>
+                    <th>Class Average</th>
+                    <th>Pass %</th>
+                  </tr>
+                </thead>
+                <tbody id="subject-grades-tbody">
+                  <!-- Injected by JavaScript -->
+                </tbody>
+              </table>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../app-shell.js"></script>
+  <script type="module" src="principal-classes.js"></script>
+</body>
+</html>

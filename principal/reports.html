@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Principal Reports</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="app-body" data-role="principal" data-page="reports">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">EduPortal</div>
+      <p class="brand-subtitle">Principal Panel</p>
+      <nav class="nav-links">
+        <a class="nav-link" data-page="dashboard" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" data-page="classes" href="./classes.html">Classes</a>
+        <a class="nav-link" data-page="reports" href="./reports.html">Reports</a>
+        <a class="nav-link" data-page="settings" href="./settings.html">Settings</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <div id="status-message" class="hidden"></div>
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Reports Center</h1>
+          <p class="page-subtitle">Institution and department performance summaries.</p>
+        </div>
+        <div class="user-meta">
+          <div id="current-user-email" class="name">Loading...</div>
+          <div id="current-user-role" class="role"></div>
+          <button type="button" class="logout-btn">Logout</button>
+        </div>
+      </header>
+      <section class="content-card">
+        <h3>Available Reports</h3>
+        <ul class="simple-list">
+          <li>Monthly faculty attendance report.</li>
+          <li>Department-wise student pass percentage.</li>
+          <li>Semester workload and utilization report.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../app-shell.js"></script>
+</body>
+</html>

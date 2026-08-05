@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Principal Settings</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="app-body" data-role="principal" data-page="settings">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">EduPortal</div>
+      <p class="brand-subtitle">Principal Panel</p>
+      <nav class="nav-links">
+        <a class="nav-link" data-page="dashboard" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" data-page="classes" href="./classes.html">Classes</a>
+        <a class="nav-link" data-page="reports" href="./reports.html">Reports</a>
+        <a class="nav-link" data-page="settings" href="./settings.html">Settings</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <div id="status-message" class="hidden"></div>
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Institution Settings</h1>
+          <p class="page-subtitle">Policy controls and administrative preferences.</p>
+        </div>
+        <div class="user-meta">
+          <div id="current-user-email" class="name">Loading...</div>
+          <div id="current-user-role" class="role"></div>
+          <button type="button" class="logout-btn">Logout</button>
+        </div>
+      </header>
+      <section class="content-card">
+        <h3>Configuration Controls</h3>
+        <p class="section-desc">Manage institution-wide policy preferences.</p>
+        <form id="settings-form">
+          <label for="calendar-lock">Academic calendar lock period</label>
+          <select id="calendar-lock" required>
+            <option value="true">Enabled</option>
+            <option value="false">Disabled</option>
+          </select>
+
+          <label for="visibility-policy">Exam branch report visibility</label>
+          <select id="visibility-policy" required>
+            <option value="all">All HODs</option>
+            <option value="restricted">Restricted (Principal Only)</option>
+          </select>
+
+          <label for="backup-schedule">System backup schedule</label>
+          <input type="text" id="backup-schedule" placeholder="e.g. 11:45 PM" required />
+
+          <button type="submit" id="save-settings-btn" style="width: auto; margin-top: 20px; padding: 10px 20px;">Save Settings</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../app-shell.js"></script>
+  <script type="module" src="principal-settings.js"></script>
+</body>
+</html>

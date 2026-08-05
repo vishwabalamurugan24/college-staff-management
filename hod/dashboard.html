@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOD Dashboard</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="app-body" data-role="hod" data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">EduPortal</div>
+      <p class="brand-subtitle">HOD Panel</p>
+      <nav class="nav-links">
+        <a class="nav-link" data-page="dashboard" href="./dashboard.html">Dashboard</a>
+        <a class="nav-link" data-page="approvals" href="./approvals.html">Approvals</a>
+        <a class="nav-link" data-page="department" href="./department.html">Department</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <div id="status-message" class="hidden"></div>
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Welcome, HOD</h1>
+          <p class="page-subtitle">Department-level insights and decisions.</p>
+        </div>
+        <div class="user-meta">
+          <div id="current-user-email" class="name">Loading...</div>
+          <div id="current-user-role" class="role"></div>
+          <button type="button" class="logout-btn">Logout</button>
+        </div>
+      </header>
+      <section class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">Faculty Count</p>
+          <p id="stat-faculty-count" class="stat-value">--</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Leave Requests</p>
+          <p id="stat-leave-requests" class="stat-value">--</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Pending Reviews</p>
+          <p id="stat-pending-reviews" class="stat-value">--</p>
+        </article>
+      </section>
+      <section class="content-card">
+        <h3>Today's Teaching Schedule & Period Durations</h3>
+        <p class="section-desc">Details of classes you are conducting today.</p>
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Class</th>
+              <th>Subject</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>09:00 AM - 10:30 AM</td>
+              <td>M.Tech CSE</td>
+              <td>Advanced Algorithms (Lecture)</td>
+              <td>1.5 hrs</td>
+            </tr>
+            <tr>
+              <td>11:30 AM - 12:30 PM</td>
+              <td>IV CSE</td>
+              <td>Research Seminar (Presentation)</td>
+              <td>1.0 hr</td>
+            </tr>
+            <tr>
+              <td>02:00 PM - 03:00 PM</td>
+              <td>PhD Scholars</td>
+              <td>Research Methodology (Seminar)</td>
+              <td>1.0 hr</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="3">Total Class Hours Today</td>
+              <td><strong>3.5 hrs</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section class="content-card">
+        <h3>Department Alerts</h3>
+        <ul class="simple-list">
+          <li>Two faculty members submitted conference requests.</li>
+          <li>Semester workload summary is ready for export.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../app-shell.js"></script>
+  <script type="module" src="hod-dashboard.js"></script>
+</body>
+</html>
