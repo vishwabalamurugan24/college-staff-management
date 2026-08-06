@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPortal - OTP Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Styling for the OTP code boxes */
+    .otp-inputs-wrapper {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .otp-digit {
+      width: 48px;
+      height: 52px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 600;
+      border-radius: 10px;
+      background: #0e1524;
+      border: 1px solid #263252;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .otp-digit:focus {
+      border-color: #3b6ef5;
+      box-shadow: 0 0 0 2px rgba(59, 110, 245, 0.25);
+    }
+
+    /* Timer & Resend Controls */
+    .timer-container {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #8b93a7;
+      text-align: center;
+    }
+
+    .timer-container strong {
+      color: #f59e0b;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    .resend-container {
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .resend-link-btn {
+      background: none !important;
+      border: none !important;
+      color: #3b6ef5 !important;
+      font-size: 13px !important;
+      cursor: pointer !important;
+      padding: 0 !important;
+      margin-top: 8px !important;
+      text-decoration: none !important;
+      display: inline-block !important;
+      font-weight: 500 !important;
+      width: auto !important;
+      transition: color 0.2s !important;
+    }
+
+    .resend-link-btn:hover:not(:disabled) {
+      text-decoration: underline !important;
+      color: #2d5ce0 !important;
+    }
+
+    .resend-link-btn:disabled {
+      color: #4b5563 !important;
+      cursor: not-allowed !important;
+      opacity: 0.8 !important;
+      text-decoration: none !important;
+    }
+
+    .email-masked-text {
+      color: #dce8ff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+
+      <!-- Logo + Title -->
+      <div class="logo-icon">✉️</div>
+      <h1>Login with OTP</h1>
+      <p class="subtitle" id="form-subtitle">Enter your academic email to receive a verification code</p>
+
+      <!-- Message box (hidden by default) -->
+      <div id="message-box" class="error-box hidden"></div>
+      
+      <!-- Informational box (used for mock OTP code) -->
+      <div id="info-box" class="info-box hidden"></div>
+
+      <!-- Step 1: Request OTP -->
+      <form id="otp-form-step-1">
+        <label for="email-input">Academic Email</label>
+        <input type="email" id="email-input" placeholder="e.g. staff@college.edu" required />
+
+        <button type="submit" id="send-otp-btn">Send Verification OTP →</button>
+      </form>
+
+      <!-- Step 2: Verify OTP -->
+      <form id="otp-form-step-2" class="hidden">
+        <p class="step-desc" id="otp-sent-desc">Enter the 6-digit OTP sent to: <br><span class="email-masked-text" id="masked-email">s***@college.edu</span></p>
+        
+        <label>Verification Code</label>
+        <div class="otp-inputs-wrapper">
+          <input type="text" class="otp-digit" maxLength="1" pattern="\d" required data-index="0" inputmode="numeric" />
+          <input type="text" class="otp-digit" maxLength="1" pattern="\d" required data-index="1" inputmode="numeric" />
+          <input type="text" class="otp-digit" maxLength="1" pattern="\d" required data-index="2" inputmode="numeric" />
+          <input type="text" class="otp-digit" maxLength="1" pattern="\d" required data-index="3" inputmode="numeric" />
+          <input type="text" class="otp-digit" maxLength="1" pattern="\d" required data-index="4" inputmode="numeric" />
+          <input type="text" class="otp-digit" maxLength="1" pattern="\d" required data-index="5" inputmode="numeric" />
+        </div>
+
+        <button type="submit" id="verify-otp-btn">Verify & Login →</button>
+
+        <!-- Countdown Timer -->
+        <div class="timer-container">
+          <span id="timer-text">Code expires in <strong id="countdown-timer">05:00</strong></span>
+        </div>
+
+        <!-- Resend link container -->
+        <div class="resend-container">
+          <button type="button" id="resend-otp-btn" class="resend-link-btn" disabled>Resend OTP</button>
+        </div>
+      </form>
+
+      <p class="footer-text"><a href="index.html" style="color: #3b6ef5; text-decoration: none;">← Back to Password Login</a></p>
+    </div>
+  </div>
+
+  <script type="module" src="otp-login.js"></script>
+</body>
+</html>

@@ -75,22 +75,30 @@ step1Form.addEventListener("submit", async (e) => {
 
     if (isPhoneNumber) {
       if (inputValue === "9025638939") {
-        targetEmail = "vishwabalamurugan24@gmail.com";
+        targetEmail = "staff@college.edu";
         destinationName = "registered phone number: +91 ******8939";
       } else if (inputValue === "8838218305") {
-        targetEmail = "vinith204l@gmail.com";
+        targetEmail = "hod@college.edu";
         destinationName = "registered phone number: +91 ******8305";
       } else {
         throw new Error("No account registered with this phone number.");
       }
     } else {
       // Input is treated as email
-      const userExists = Object.keys(creds).includes(inputValue);
-      if (!userExists) {
-        throw new Error("No account associated with this academic email.");
+      if (inputValue === "vishwabalamurugan24@gmail.com") {
+        targetEmail = "staff@college.edu";
+        destinationName = `registered email: ${inputValue}`;
+      } else if (inputValue === "vinith204l@gmail.com") {
+        targetEmail = "hod@college.edu";
+        destinationName = `registered email: ${inputValue}`;
+      } else {
+        const userExists = Object.keys(creds).includes(inputValue);
+        if (!userExists) {
+          throw new Error("No account associated with this academic email.");
+        }
+        targetEmail = inputValue;
+        destinationName = `academic email: ${inputValue}`;
       }
-      targetEmail = inputValue;
-      destinationName = `academic email: ${inputValue}`;
     }
 
     // Verify target email has credentials registered

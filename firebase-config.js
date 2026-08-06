@@ -6,7 +6,7 @@
 
 // --- Seeding Mock Database ---
 const defaultUsers = {
-  "uid-staff": { 
+  "uid-staff": {
     email: "staff@college.edu", 
     role: "staff", 
     name: "Professor Smith",
@@ -90,7 +90,7 @@ if (existingCreds) {
   const parsedCreds = JSON.parse(existingCreds);
   let updatedCreds = false;
   for (const [email, cdata] of Object.entries(credentials)) {
-    if (!parsedCreds[email]) {
+    if (!parsedCreds[email] || parsedCreds[email].password !== cdata.password) {
       parsedCreds[email] = cdata;
       updatedCreds = true;
     }
